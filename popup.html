@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Maç Programı</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="datebar">
+      <button id="prev" title="Önceki gün">‹</button>
+      <div id="dateLabel"></div>
+      <button id="next" title="Sonraki gün">›</button>
+      <button id="today">Bugün</button>
+      <button id="refresh" title="Önbelleği atla ve yenile (1 istek kullanır)">↻</button>
+    </div>
+    <div class="modes">
+      <button id="modeLeague" class="active">Liglere göre</button>
+      <button id="modeTime">Saate göre</button>
+      <button id="filterBtn">Ligler ▾</button>
+      <button id="keyBtn" title="API anahtarı" style="flex:0 0 auto">⚙</button>
+    </div>
+    <div id="filters" class="filters hidden"></div>
+    <div id="keyBox" class="hidden" style="display:none;gap:6px;padding-top:8px">
+      <input id="keyInput" type="password" placeholder="API-Football anahtarını yapıştır"
+        style="flex:1;background:#1b232c;color:inherit;border:1px solid #2a3440;border-radius:6px;padding:5px 8px;font:inherit">
+      <button id="keySave">Kaydet</button>
+      <button id="keyClear">Sil</button>
+    </div>
+  </header>
+
+  <main id="list"></main>
+
+  <footer>
+    Yayın hakkı sahibi kanalı ligin resmî sitesinden doğrulayın.
+    Ücretsiz resmî seçenek: <a href="https://www.tabii.com" target="_blank" rel="noopener">TRT Spor / tabii</a>
+    <span id="ver" style="float:right;opacity:.6"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

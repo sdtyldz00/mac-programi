@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Maç Programı",
+  "version": "2.1.0",
+  "description": "Günün futbol maçlarını liglere göre veya saate göre listeler, resmî yayıncı sayfalarına yönlendirir.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Maç Programı"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://site.api.espn.com/*", "https://v3.football.api-sports.io/*", "https://fixturedownload.com/*"],
+  "optional_host_permissions": ["https://www.thesportsdb.com/*"]
+}
