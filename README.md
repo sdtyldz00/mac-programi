@@ -36,6 +36,17 @@ Bilinen sınırlar:
 3. "Paketlenmemiş öğe yükle" ile klasörü seç.
 4. İstersen ⚙ butonundan API-Football anahtarını gir.
 
+## Telefon uygulaması
+
+`pwa/` klasörü aynı kodu telefonda uygulama gibi çalıştırır. GitHub Actions 3 saatte bir siteyi ve fikstür dosyalarını GitHub Pages'e yayınlar.
+
+1. Depo herkese açık olmalı (ücretsiz planda Pages bunu ister).
+2. Settings → Pages → Source: **GitHub Actions**.
+3. Actions → "Telefon uygulaması" → **Run workflow**.
+4. iPhone'da Safari ile `https://sdtyldz00.github.io/mac-programi/` adresini aç → Paylaş → **Ana Ekrana Ekle**.
+
+API-Football anahtarı ⚙ butonundan telefona ayrıca girilir; yalnızca telefonda saklanır.
+
 ## Dosyalar
 
 | Dosya | İş |

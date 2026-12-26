@@ -1,0 +1,15 @@
+html, body { height: 100%; }
+body {
+  width: 100%; max-width: 640px; margin: 0 auto; max-height: none; height: 100dvh;
+  font-size: 15px; -webkit-text-size-adjust: 100%;
+}
+header { padding-top: calc(10px + env(safe-area-inset-top)); }
+footer { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+button { min-height: 40px; touch-action: manipulation; }
+input#keyInput { font-size: 16px !important; min-width: 0; }
+.datebar button { min-width: 40px; }
+#dateLabel { font-size: 14px; }
+.modes button { padding-left: 4px; padding-right: 4px; }
+.filters { max-height: 45dvh; }
+.filters label { min-height: 34px; }
+main { -webkit-overflow-scrolling: touch; }

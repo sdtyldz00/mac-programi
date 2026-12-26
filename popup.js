@@ -221,7 +221,9 @@ function fdRows(json) {
 
 async function fetchFdSeason(slug) {
   let lastErr;
-  for (const url of [`https://fixturedownload.com/feed/json/${slug}`, `https://fixturedownload.com/view/json/${slug}`]) {
+  // Telefon uygulamasında önce sitenin kendi data/ kopyası denenir (tarayıcı dış adresi engelleyebilir)
+  const local = globalThis.FD_LOCAL ? [`${globalThis.FD_LOCAL}${slug}.json`] : [];
+  for (const url of [...local, `https://fixturedownload.com/feed/json/${slug}`, `https://fixturedownload.com/view/json/${slug}`]) {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error("HTTP " + res.status);
