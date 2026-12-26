@@ -4,6 +4,40 @@
 //   3) ESPN, TheSportsDB    : yalnızca yukarıdakiler çalışmazsa yedek
 // Yayın bağlantıları yalnızca ligin / turnuvanın resmî sayfalarına gider.
 
+// PWA olarak açıldığında chrome.storage API'si olmayabilir. localStorage'a uyumlu bir
+// hafif depolama katmanı sağlar, böylece telefon tarayıcısında da tercihler korunur.
+if (typeof chrome === "undefined") {
+  const storageArea = {
+    async get(keys) {
+      let names = keys == null ? Object.keys(localStorage) : (Array.isArray(keys) ? keys : [keys]);
+      const out = {};
+      for (const name of names) {
+        const raw = localStorage.getItem(name);
+        if (raw !== null) {
+          try { out[name] = JSON.parse(raw); } catch (_) { out[name] = raw; }
+        }
+      }
+      return out;
+    },
+    async set(values) {
+      for (const [name, value] of Object.entries(values)) {
+        localStorage.setItem(name, JSON.stringify(value));
+      }
+    },
+    async remove(keys) {
+      for (const name of (Array.isArray(keys) ? keys : [keys])) localStorage.removeItem(name);
+    }
+  };
+  globalThis.chrome = {
+    storage: { local: storageArea },
+    runtime: { getManifest: () => ({ version: "2.1.0" }) },
+    permissions: {
+      contains: async () => false,
+      request: async () => false
+    }
+  };
+}
+
 // Katalog. Alanlar: id (iç ad), name, group (filtre panelindeki başlık), link (resmî site),
 //   af     : API-Football lig kimliği
 //   afRe   : kimlik yerine Türkiye'de lig adıyla eşleşme (alt ligler için)
@@ -772,3 +806,9 @@ async function init() {
 }
 
 init();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}

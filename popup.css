@@ -42,3 +42,73 @@ main { overflow-y: auto; flex: 1; padding: 6px 12px 10px; }
 .msg { padding: 24px 0; text-align: center; color: #8fa3b8; }
 footer { padding: 8px 12px; border-top: 1px solid #222a33; font-size: 11px; color: #7e91a5; }
 footer a { color: #63b3ed; }
+
+@media (max-width: 600px), (display-mode: standalone) {
+  body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-height: none;
+    font-size: 14px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 10px)
+      14px
+      8px;
+    background: rgba(16, 20, 24, 0.96);
+    backdrop-filter: blur(14px);
+  }
+  main {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 8px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .datebar { gap: 8px; }
+  .datebar button { min-height: 44px; }
+  .modes { gap: 8px; }
+  .modes button { min-height: 42px; }
+  .filters {
+    grid-template-columns: 1fr;
+    max-height: 38vh;
+  }
+  .filters label {
+    min-height: 40px;
+    padding: 4px 2px;
+  }
+  .filters input {
+    width: 19px;
+    height: 19px;
+  }
+  #keyBox input {
+    min-height: 44px;
+  }
+  #keyBox button {
+    min-height: 44px;
+  }
+  .league { margin-top: 14px; }
+  .league h2 { font-size: 13px; }
+  .match {
+    grid-template-columns: 66px minmax(0, 1fr) auto;
+    min-height: 64px;
+    padding: 9px 0;
+  }
+  .teams {
+    min-width: 0;
+  }
+  .teams div {
+    min-width: 0;
+  }
+  .teams div span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .badge { max-width: 92px; text-align: center; }
+  footer {
+    display: none;
+  }
+}

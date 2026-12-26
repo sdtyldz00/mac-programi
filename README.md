@@ -36,6 +36,12 @@ Bilinen sınırlar:
 3. "Paketlenmemiş öğe yükle" ile klasörü seç.
 4. İstersen ⚙ butonundan API-Football anahtarını gir.
 
+## Telefon uygulaması
+
+`popup.html` artık telefon tarayıcısında tam ekran PWA görünümü sunar. Klasörü HTTPS destekleyen bir statik web sunucusunda yayımla, telefonda `popup.html` sayfasını aç ve tarayıcı menüsünden **Ana ekrana ekle** / **Uygulamayı yükle** seçeneğini kullan. Servis çalışanı ve çevrimdışı uygulama kabuğu için HTTPS gerekir (localhost geliştirme sırasında istisnadır).
+
+Telefonunu uygulama olarak yükledikten sonra lig ve görünüm tercihleri yerel depolamada korunur.
+
 ## Dosyalar
 
 | Dosya | İş |
